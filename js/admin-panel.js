@@ -126,12 +126,12 @@
         var headers = { 'X-Admin-Token': state.token };
         if (options.body) headers['Content-Type'] = 'application/json';
         var method = options.method || 'GET';
-        var attempts = method === 'GET' ? 2 : 1;
+        var attempts = method === 'GET' && !options.timeout ? 2 : 1;
         var lastError = null;
 
         for (var attempt = 1; attempt <= attempts; attempt++) {
             var controller = new AbortController();
-            var timer = setTimeout(function () { controller.abort(); }, 20000);
+            var timer = setTimeout(function () { controller.abort(); }, options.timeout || 20000);
             try {
                 var response = await fetch(API_BASE + path, {
                     method: method,
@@ -170,10 +170,11 @@
         var token = state.token;
         var promise = (async function () {
             try {
-                var keys = await api('/api/admin/keys');
-                var stats = await api('/api/admin/stats');
-                var log = await api('/api/admin/log');
-                var accounts = await api('/api/admin/accounts');
+                var keys = await api('/api/admin/keys').catch(function () { return { keys: [] }; });
+                var stats = await api('/api/admin/stats').catch(function () { return { stats: {} }; });
+                var log = await api('/api/admin/log', { timeout: 5000 })
+                    .catch(function () { return { log: [] }; });
+                var accounts = await api('/api/admin/accounts').catch(function () { return { accounts: [] }; });
                 if (state.token !== token) return;
                 state.keys = keys.keys || [];
                 state.stats = stats.stats || {};
