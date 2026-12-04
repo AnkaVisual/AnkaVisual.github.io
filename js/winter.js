@@ -124,46 +124,82 @@
     }
   }
 
+  var bankPoints = [];
+  for (var bp = 0; bp <= 48; bp++) bankPoints.push(Math.random());
+
   function drawSnowBank() {
-    phase += 0.0016;
+    phase += 0.0009;
     var docHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
     bank.style.top = Math.max(0, docHeight - bh) + 'px';
     bctx.clearRect(0, 0, w, bh);
 
     var layers = [
-      { amp: 14, base: 34, speed: 0.75, color: 'rgba(228,240,252,0.30)', edge: 'rgba(255,255,255,0.16)' },
-      { amp: 11, base: 22, speed: 1.0, color: 'rgba(236,246,255,0.48)', edge: 'rgba(255,255,255,0.28)' },
-      { amp: 8, base: 12, speed: 1.35, color: 'rgba(248,252,255,0.72)', edge: 'rgba(255,255,255,0.5)' }
+      { amp: 18, base: 40, speed: 0.55, top: 'rgba(214,232,248,0.26)', bottom: 'rgba(198,222,244,0.55)', shadow: 'rgba(140,172,205,0.13)' },
+      { amp: 14, base: 26, speed: 0.85, top: 'rgba(228,241,252,0.38)', bottom: 'rgba(212,233,250,0.68)', shadow: 'rgba(150,182,214,0.17)' },
+      { amp: 10, base: 13, speed: 1.2, top: 'rgba(244,250,255,0.62)', bottom: 'rgba(226,240,252,0.84)', shadow: 'rgba(165,195,224,0.2)' }
     ];
+
     for (var l = 0; l < layers.length; l++) {
       var L = layers[l];
       var p = phase * L.speed;
-      bctx.beginPath();
-      bctx.moveTo(0, bh);
-      for (var x = 0; x <= w + 14; x += 14) {
-        var y = bh - L.base
-          - Math.sin(x * 0.006 + p) * L.amp * 0.55
-          - Math.sin(x * 0.017 - p * 0.8) * L.amp * 0.3
-          - Math.sin(x * 0.003 + p * 0.5) * L.amp * 0.5;
-        bctx.lineTo(x, y);
+      var pts = [];
+      var step = w / 48;
+      for (var k = 0; k <= 48; k++) {
+        var n = bankPoints[k];
+        var jitter = Math.sin(k * 1.7 + p * 3) * 0.35 + Math.sin(k * 0.6 - p * 2) * 0.35;
+        var y = bh - L.base - (n * 0.55 + 0.25 + jitter * 0.4) * L.amp;
+        pts.push({ x: k * step, y: y });
       }
-      bctx.lineTo(w, bh);
-      bctx.closePath();
+
+      function pathFor(offset) {
+        bctx.beginPath();
+        bctx.moveTo(0, bh);
+        bctx.lineTo(pts[0].x, pts[0].y + offset);
+        for (var i = 1; i < pts.length - 1; i++) {
+          var mx = (pts[i].x + pts[i + 1].x) / 2;
+          var my = (pts[i].y + pts[i + 1].y) / 2 + offset;
+          bctx.quadraticCurveTo(pts[i].x, pts[i].y + offset, mx, my);
+        }
+        bctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y + offset);
+        bctx.lineTo(w, bh);
+        bctx.closePath();
+      }
+
+      // мягкая тень под кромкой — даёт объём
+      pathFor(3);
+      bctx.fillStyle = L.shadow;
+      bctx.fill();
+
+      pathFor(0);
       var g = bctx.createLinearGradient(0, bh - L.base - L.amp, 0, bh);
-      g.addColorStop(0, L.color);
-      g.addColorStop(1, 'rgba(210,230,248,0.86)');
+      g.addColorStop(0, L.top);
+      g.addColorStop(1, L.bottom);
       bctx.fillStyle = g;
       bctx.fill();
-      bctx.strokeStyle = L.edge;
+
+      // светлая кромка
+      pathFor(0);
+      bctx.strokeStyle = 'rgba(255,255,255,' + (0.18 + l * 0.14) + ')';
       bctx.lineWidth = 1;
       bctx.stroke();
+
+      // комки и рыхлый снег на гребне
+      for (var c = 0; c < pts.length; c += 2) {
+        var pt = pts[c];
+        var r = 1.2 + bankPoints[c] * 2.6;
+        bctx.beginPath();
+        bctx.arc(pt.x, pt.y + r * 0.35, r, 0, Math.PI * 2);
+        bctx.fillStyle = 'rgba(252,254,255,' + (0.16 + l * 0.16) + ')';
+        bctx.fill();
+      }
     }
 
+    // мелкая снежная пыль внутри сугроба
     for (var i = 0; i < sparkles.length; i++) {
       var sp = sparkles[i];
-      var sx = sp.x * w + Math.sin(phase * 2 + sp.phase) * 7;
-      var sy = bh - 16 - sp.y * 26;
-      var a = 0.12 + 0.32 * (0.5 + 0.5 * Math.sin(phase * 7 + sp.phase));
+      var sx = sp.x * w + Math.sin(phase * 2 + sp.phase) * 6;
+      var sy = bh - sp.y * 30 - 4;
+      var a = 0.08 + 0.22 * (0.5 + 0.5 * Math.sin(phase * 6 + sp.phase));
       bctx.beginPath();
       bctx.arc(sx, sy, sp.r, 0, Math.PI * 2);
       bctx.fillStyle = 'rgba(255,255,255,' + a + ')';
