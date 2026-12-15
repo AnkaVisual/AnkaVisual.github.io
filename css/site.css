@@ -541,8 +541,15 @@ html.intro .hero-title.ht-ready{animation:ht-rise 1.9s var(--ease-out) .05s both
 }
 
 /* ---------- появление при прокрутке ---------- */
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+.reveal{
+  opacity:0;
+  transform:translateY(28px) rotateX(-10deg) scale(.985);
+  transform-origin:50% 0%;
+  transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);
+  filter:blur(2px);
+  will-change:transform,opacity;
+}
+.reveal.in{opacity:1;transform:none;filter:blur(0)}
 .hero .reveal:nth-child(1){transition-delay:.02s}
 .hero .reveal:nth-child(2){transition-delay:.08s}
 .hero .reveal:nth-child(3){transition-delay:.14s}
@@ -553,6 +560,44 @@ html.intro .hero-title.ht-ready{animation:ht-rise 1.9s var(--ease-out) .05s both
 #features .reveal:nth-child(2){transition-delay:.06s}
 #features .reveal:nth-child(3){transition-delay:.12s}
 #features .reveal:nth-child(4){transition-delay:.18s}
+
+/* ---------- 3D page flip ---------- */
+main{
+  transform-origin:50% 12%;
+  backface-visibility:hidden;
+}
+main.page-flip-in{
+  animation:pageFlipIn .85s cubic-bezier(.22,.9,.2,1) both;
+}
+main.page-flip-out{
+  animation:pageFlipOut .45s cubic-bezier(.55,.04,.85,.25) both;
+  pointer-events:none;
+}
+@keyframes pageFlipIn{
+  0%{
+    opacity:0;
+    transform:perspective(1800px) translateZ(-120px) rotateX(8deg) rotateY(-18deg) scale(.975);
+    filter:blur(4px);
+  }
+  55%{opacity:1;filter:blur(0)}
+  100%{
+    opacity:1;
+    transform:perspective(1800px) translateZ(0) rotateX(0) rotateY(0) scale(1);
+    filter:blur(0);
+  }
+}
+@keyframes pageFlipOut{
+  0%{
+    opacity:1;
+    transform:perspective(1800px) translateZ(0) rotateX(0) rotateY(0) scale(1);
+    filter:blur(0);
+  }
+  100%{
+    opacity:0;
+    transform:perspective(1800px) translateZ(-140px) rotateX(-6deg) rotateY(22deg) scale(.96);
+    filter:blur(3px);
+  }
+}
 
 /* ---------- адаптив ---------- */
 @media(max-width:980px){
@@ -889,9 +934,42 @@ html.intro .hero-title.ht-ready{animation:ht-rise 1.9s var(--ease-out) .05s both
   .po-dialog h2{font-size:23px}
 }
 
+/* ---------- Extra 3D polish ---------- */
+.hero-frame{
+  transition:transform .6s var(--ease), box-shadow .6s var(--ease), border-color .4s ease;
+  transform-style:preserve-3d;
+}
+.hero-frame:hover{
+  transform:perspective(1400px) rotateX(2deg) rotateY(-2deg) translateY(-4px);
+  box-shadow:0 40px 120px rgba(0,0,0,.62), 0 0 0 1px rgba(255,255,255,.08) inset, 0 0 120px rgba(124,108,255,.12);
+  border-color:rgba(255,255,255,.16);
+}
+.feature, .plan, .faq-item, .price-badge{
+  transform-style:preserve-3d;
+}
+.feature:hover{
+  transform:perspective(1200px) rotateX(2deg) translateY(-6px);
+  box-shadow:0 28px 70px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.06) inset;
+}
+.plan:hover{
+  transform:perspective(1200px) rotateX(2deg) translateY(-6px);
+  box-shadow:0 28px 70px rgba(0,0,0,.45);
+}
+.plan-featured:hover{
+  box-shadow:0 34px 90px rgba(0,0,0,.56), 0 0 0 1px rgba(124,108,255,.28) inset, 0 0 90px rgba(124,108,255,.12);
+}
+.btn-light, .btn-ghost, .plan-cta, .price-cta{
+  transition:transform .28s var(--ease), box-shadow .28s var(--ease), background .28s ease, border-color .28s ease, color .28s ease;
+}
+.btn-light:hover, .plan-cta:hover, .price-cta:hover{
+  box-shadow:0 14px 34px rgba(255,255,255,.12);
+}
+.hero-badge{backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .reveal{opacity:1;transform:none}
+  .reveal{opacity:1;transform:none;filter:none}
+  main.page-flip-in,main.page-flip-out{animation:none!important;transform:none!important;filter:none!important;opacity:1!important}
   html.intro::before{display:none}
 }

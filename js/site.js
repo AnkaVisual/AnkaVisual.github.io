@@ -184,4 +184,70 @@
       })
       .catch(() => { /* гостевой режим — оставляем «Войти» */ });
   })();
+
+  /* ---------- 3D tilt карточек ---------- */
+  (function tilt() {
+    if (reduced) return;
+    const cards = document.querySelectorAll('.feature, .plan');
+    for (const card of cards) {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        const rx = (0.5 - py) * 7;
+        const ry = (px - 0.5) * 7;
+        card.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-6px)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    }
+  })();
+
+  /* ---------- 3D перелистывание страниц ---------- */
+  (function pageFlip() {
+    if (reduced) return;
+    const body = document.body;
+    const main = document.querySelector('main');
+    const target = main || body;
+    if (!target) return;
+
+    // вход страницы (на главной с интро не накладываем flip-in)
+    const isMainIntro = !!title && !window.location.hash;
+    const playIn = () => {
+      target.classList.add('page-flip-in');
+      window.setTimeout(() => target.classList.remove('page-flip-in'), 900);
+    };
+    if (!isMainIntro) {
+      playIn();
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented) return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest('a[href]');
+      if (!a) return;
+      if (a.target && a.target !== '_self') return;
+      if (a.hasAttribute('download')) return;
+      const href = a.getAttribute('href') || '';
+      if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) return;
+      let url;
+      try { url = new URL(a.href, window.location.href); } catch (_) { return; }
+      if (url.origin !== window.location.origin) return;
+      // same-page hash navigation
+      if (url.pathname === window.location.pathname && url.search === window.location.search && url.hash) return;
+      // don't flip on file downloads
+      if (/\.(zip|exe|msi|png|jpg|webp|pdf)$/i.test(url.pathname)) return;
+      e.preventDefault();
+      if (target.classList.contains('page-flip-out')) return;
+      target.classList.add('page-flip-out');
+      window.setTimeout(() => { window.location.href = url.href; }, 420);
+    });
+
+    // handle bfcache/back
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        target.classList.remove('page-flip-out');
+        playIn();
+      }
+    });
+  })();
 })();
