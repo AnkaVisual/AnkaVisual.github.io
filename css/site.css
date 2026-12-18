@@ -957,3 +957,21 @@ main.page-flip-out{
   main.page-flip-in,main.page-flip-out{animation:none!important;transform:none!important;filter:none!important;opacity:1!important}
   html.intro::before{display:none}
 }
+
+/* ---------- оплата (полная) ---------- */
+.pay-secure-note{margin-top:10px;font-size:11px;line-height:1.55;color:var(--muted-3)}
+.pay-methods{margin-top:16px}
+.pay-method-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.pay-method{position:relative;display:block;cursor:pointer}
+.pay-method input{position:absolute;opacity:0;pointer-events:none}
+.pay-method-body{display:flex;flex-direction:column;gap:4px;min-height:72px;padding:12px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);transition:border-color .2s,background .2s,transform .2s}
+.pay-method-body b{font-size:13px;color:#fff}
+.pay-method-body small{font-size:10.5px;line-height:1.4;color:var(--muted-3)}
+.pay-method:hover .pay-method-body{border-color:var(--line-2);background:rgba(255,255,255,.04)}
+.pay-method input:checked + .pay-method-body{border-color:rgba(var(--accent-rgb),.55);background:rgba(var(--accent-rgb),.08);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.25)}
+.pay-method input:focus-visible + .pay-method-body{outline:2px solid rgba(var(--accent-rgb),.5);outline-offset:2px}
+.pay-success-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.pay-submit-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.pay-submit-ghost{background:transparent;color:#fff;border:1px solid var(--line-2);box-shadow:none}
+.pay-submit-ghost:hover{background:rgba(255,255,255,.06)}
+@media(max-width:640px){.pay-method-grid{grid-template-columns:1fr}}
