@@ -62,6 +62,17 @@
     for (var i = 0; i < methodInputs.length; i++) if (methodInputs[i].checked) return methodInputs[i].value;
     return 'card';
   }
+  function configuredPayLink(method, order) {
+    var links = window.ANKA_PAYMENT_LINKS || {};
+    var raw = links[method] || links.default || window.ANKA_PAYMENT_URL || '';
+    if (!raw) return '';
+    var url = String(raw);
+    var sep = url.indexOf('?') === -1 ? '?' : '&';
+    var params = 'order=' + encodeURIComponent(order.id || '') + '&amount=' + encodeURIComponent(order.amount || currentAmount()) + '&kind=' + encodeURIComponent(kind) + '&method=' + encodeURIComponent(method);
+    if (kind === 'plus') params += '&days=' + encodeURIComponent(String(selectedDays));
+    if (kind === 'shop_item') params += '&itemId=' + encodeURIComponent(itemId);
+    return url + sep + params;
+  }
   function methodName(m) {
     return m === 'sbp' ? 'СБП' : m === 'crypto' ? 'Криптовалюта' : 'Банковская карта';
   }
@@ -231,14 +242,20 @@
       pendingOrder = order;
       savePending(order);
 
+      var ownLink = configuredPayLink(method, order);
       if (payUrl) {
         setMsg('Перенаправляем на страницу оплаты…', false);
         window.location.href = payUrl;
         return;
       }
+      if (ownLink) {
+        showPending(order, ownLink, 'Заказ ' + esc(order.id) + ' создан на ' + esc(order.amount) + ' ₽. Нажмите «Открыть оплату» для перехода к оплате (' + methodName(method) + '). После оплаты нажмите «Проверить статус».');
+        window.open(ownLink, '_blank', 'noopener');
+        return;
+      }
 
       if (data.demo) {
-        showPending(order, '', 'Заказ ' + esc(order.id) + ' создан. Онлайн-оплата на сервере ещё подключается. Сохраните номер заказа и свяжитесь с поддержкой для подтверждения.');
+        showPending(order, '', 'Заказ ' + esc(order.id) + ' создан. Платёжная ссылка пока не настроена. Сохраните номер заказа и свяжитесь с поддержкой для подтверждения.');
         return;
       }
 
@@ -247,7 +264,8 @@
         return;
       }
 
-      showPending(order, '', 'Заказ ' + esc(order.id) + ' создан. Ожидаем подтверждение оплаты.');
+      var own = configuredPayLink(method, order);
+      showPending(order, own, 'Заказ ' + esc(order.id) + ' создан. ' + (own ? 'Перейдите по ссылке для оплаты.' : 'Ожидаем подтверждение оплаты.'));
       pollStatus(order.id, false);
     }).catch(function (err) {
       setMsg((err && err.message) || 'Не удалось создать платёж. Попробуйте позже.', true);
