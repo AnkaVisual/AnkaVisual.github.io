@@ -1,28 +1,108 @@
-/* AnkaVisual — лёгкий зимний иней на тексте и элементах. */
+/* AnkaVisual — зимняя атмосфера: мягкий иней, холодное стекло, ледяное свечение. */
+
+/* ---------- иней на тексте и кнопках ---------- */
 h1, h2, h3, h4, p, .big, .brand-name, .eyebrow, .btn, button, .muted, .sub {
-  text-shadow: 0 1px 0 rgba(232, 245, 255, 0.11);
+  text-shadow: 0 1px 0 rgba(226, 242, 255, 0.14);
+}
+h1, h2 {
+  color: #f4faff;
+  text-shadow: 0 1px 0 rgba(226, 242, 255, 0.18), 0 0 34px rgba(160, 205, 255, 0.14);
 }
 
-.btn, button {
-  position: relative;
-}
-
+.btn, button { position: relative; }
 .btn::before,
 button::before {
   content: "";
   position: absolute;
-  left: 10%;
-  right: 10%;
-  top: 0;
-  height: 1px;
+  left: 10%; right: 10%; top: 0; height: 1px;
   background: linear-gradient(90deg,
     transparent,
-    rgba(255, 255, 255, 0.42) 45%,
-    rgba(255, 255, 255, 0.24) 70%,
+    rgba(226, 244, 255, 0.55) 45%,
+    rgba(180, 214, 255, 0.3) 70%,
     transparent);
   pointer-events: none;
 }
 
-.card, .panel {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+/* ---------- холодное стекло на панелях ---------- */
+.card, .panel, .feature, .plan, .faq-item, .contact-card, .update-mini {
+  box-shadow:
+    inset 0 1px 0 rgba(220, 240, 255, 0.12),
+    inset 0 -1px 0 rgba(150, 190, 235, 0.05),
+    0 10px 36px rgba(10, 22, 40, 0.22);
+}
+.card, .panel, .feature, .plan, .faq-item, .contact-card {
+  border-color: rgba(200, 226, 255, 0.12);
+}
+
+/* ---------- первый экран: морозный ореол и ледяной блик ---------- */
+.hero { position: relative; }
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: -120px;
+  width: min(1100px, 120vw); height: 520px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(150, 195, 255, 0.13), transparent 62%),
+    radial-gradient(ellipse at 20% 70%, rgba(177, 140, 255, 0.09), transparent 55%);
+  z-index: 0;
+}
+.hero .shell { position: relative; z-index: 1; }
+.hero-badge {
+  border-color: rgba(210, 234, 255, 0.2);
+  box-shadow: 0 0 24px rgba(150, 200, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.hero-frame {
+  border-color: rgba(205, 230, 255, 0.22);
+  box-shadow:
+    0 30px 90px rgba(4, 12, 28, 0.6),
+    0 0 60px rgba(140, 190, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.hero-glare {
+  background: linear-gradient(115deg, transparent 30%, rgba(220, 240, 255, 0.14) 48%, rgba(255, 255, 255, 0.06) 54%, transparent 70%);
+  background-size: 240% 100%;
+  animation: winter-glare 9s ease-in-out infinite;
+}
+@keyframes winter-glare {
+  0%, 100% { background-position: 130% 0; opacity: .5; }
+  50% { background-position: -40% 0; opacity: 1; }
+}
+
+/* ---------- подвал: мягкий снежный холод ---------- */
+.footer {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(150, 195, 255, 0.09), transparent 60%),
+    linear-gradient(180deg, transparent, rgba(8, 16, 30, 0.5));
+}
+.footer::before {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(205, 232, 255, 0.28), rgba(177, 140, 255, 0.2), transparent);
+  pointer-events: none;
+}
+
+/* ---------- тонкие снежинки-акценты у заголовков секций ---------- */
+.section-head h2 { position: relative; }
+.section-head h2::after {
+  content: "❄";
+  position: absolute;
+  top: -6px; right: -26px;
+  font-size: 18px;
+  color: rgba(210, 235, 255, 0.32);
+  text-shadow: 0 0 14px rgba(170, 215, 255, 0.45);
+  animation: winter-flake 6s ease-in-out infinite;
+}
+@keyframes winter-flake {
+  0%, 100% { transform: rotate(-8deg) translateY(0); opacity: .45; }
+  50% { transform: rotate(10deg) translateY(-4px); opacity: .8; }
+}
+
+@media (max-width: 640px) {
+  .section-head h2::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-glare, .section-head h2::after { animation: none; }
 }
