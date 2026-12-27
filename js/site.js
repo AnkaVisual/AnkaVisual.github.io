@@ -185,6 +185,58 @@
       .catch(() => { /* гостевой режим — оставляем «Войти» */ });
   })();
 
+  /* ---------- мобильное меню ---------- */
+  (function mobileMenu() {
+    const header = document.querySelector('.site-header');
+    const inner = header && header.querySelector('.header-inner');
+    const nav = header && header.querySelector('.nav-links');
+    const actions = header && header.querySelector('.header-actions');
+    if (!header || !inner || !nav || !actions) return;
+    if (inner.querySelector('.menu-toggle')) return;
+
+    const btn = document.createElement('button');
+    btn.className = 'menu-toggle';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Открыть меню');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'mobile-nav');
+    btn.innerHTML = '<span></span><span></span>';
+    actions.insertBefore(btn, actions.firstChild);
+
+    const panel = document.createElement('div');
+    panel.className = 'mobile-nav';
+    panel.id = 'mobile-nav';
+    panel.hidden = true;
+    const navClone = nav.cloneNode(true);
+    navClone.className = 'mobile-nav-links';
+    navClone.removeAttribute('aria-label');
+    panel.appendChild(navClone);
+    const cta = actions.querySelector('a.btn');
+    if (cta) {
+      const ctaWrap = document.createElement('div');
+      ctaWrap.className = 'mobile-nav-cta';
+      const c = cta.cloneNode(true);
+      c.classList.remove('btn-sm');
+      ctaWrap.appendChild(c);
+      panel.appendChild(ctaWrap);
+    }
+    header.appendChild(panel);
+
+    const setOpen = (open) => {
+      header.classList.toggle('menu-open', open);
+      btn.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      panel.hidden = !open;
+      document.body.classList.toggle('nav-lock', open);
+    };
+    btn.addEventListener('click', () => setOpen(!header.classList.contains('menu-open')));
+    panel.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 760) setOpen(false); }, { passive: true });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    document.addEventListener('click', (e) => { if (header.classList.contains('menu-open') && !header.contains(e.target)) setOpen(false); });
+  })();
+
   /* ---------- 3D tilt карточек ---------- */
   (function tilt() {
     if (reduced) return;
