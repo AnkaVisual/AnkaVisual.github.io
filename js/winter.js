@@ -2,6 +2,27 @@
 (function () {
   'use strict';
 
+  // сдержанная новогодняя гирлянда только в подвале
+  function footerGarland() {
+    var footer = document.querySelector('.footer');
+    if (!footer || footer.querySelector('.av-mini-garland')) return;
+    var colors = ['#ffd166', '#b18cff', '#9ed4ff', '#ff9bb0'];
+    var bulbs = '';
+    for (var i = 0; i <= 20; i++) {
+      var x = (i / 20) * 100;
+      var y = 12 + Math.sin((i / 20) * Math.PI) * 26;
+      bulbs += '<i style="left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) +
+        'px;--c:' + colors[i % colors.length] + ';--d:' + (i * 0.17).toFixed(2) + 's"></i>';
+    }
+    var g = document.createElement('div');
+    g.className = 'av-mini-garland';
+    g.setAttribute('aria-hidden', 'true');
+    g.innerHTML = '<svg viewBox="0 0 1000 52" preserveAspectRatio="none"><path d="M0 12 Q250 52 500 38 Q750 52 1000 12" fill="none" stroke="rgba(220,238,255,.24)" stroke-width="1.2"/></svg>' + bulbs;
+    footer.insertBefore(g, footer.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', footerGarland, { once: true });
+  else footerGarland();
+
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   // Падающий снег — поверх окна.
