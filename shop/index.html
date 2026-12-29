@@ -2,54 +2,45 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: https://ankaguard.ankavisual.workers.dev; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://static.cloudflareinsights.com https://ankaguard.ankavisual.workers.dev http://127.0.0.1:8724 http://localhost:8724 http://127.0.0.1:5500 http://localhost:5500 http://127.0.0.1:8080 http://localhost:8080; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://static.cloudflareinsights.com https://ankaguard.ankavisual.workers.dev http://127.0.0.1:8724 http://localhost:8724; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="../js/intro.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Магазин конфигов и ресурспаков — AnkaVisual</title>
-<meta name="description" content="Магазин AnkaVisual: готовые конфиги и ресурспаки. Выбери, посмотри обложку и скопируй код — или скачай ресурспак.">
-<meta name="theme-color" content="#000000">
-<meta name="robots" content="index, follow, noarchive">
+<title>Магазин закрыт — AnkaVisual</title>
+<meta name="description" content="Магазин AnkaVisual временно закрыт.">
+<meta name="robots" content="noindex, follow">
 <link rel="icon" href="../assets/ankavisual/icon.ico" sizes="any">
-<link rel="apple-touch-icon" href="../assets/ankavisual/logo-round.png">
-<link rel="preload" href="../assets/font/inter-400-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/font/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/font/prata-cyr-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="../js/theme.js"></script>
 <link rel="stylesheet" href="../css/site.css?v=23">
-<link rel="stylesheet" href="../css/shop.css?v=5">
-  <link rel="stylesheet" href="../css/winter.css">
+<link rel="stylesheet" href="../css/winter.css">
+<style>
+.closed-hero{min-height:calc(100vh - 78px);display:grid;place-items:center;padding:120px 0 80px;text-align:center}
+.closed-card{max-width:620px;padding:44px 36px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));box-shadow:0 24px 70px rgba(0,0,0,.32)}
+.closed-kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font:600 10px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)}
+.closed-card h1{margin-top:20px;font-family:'Prata',serif;font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.03em}
+.closed-card p{margin-top:16px;font-size:14px;line-height:1.75;color:var(--muted)}
+.closed-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+@media(max-width:600px){.closed-card{padding:30px 22px}}
+</style>
 </head>
 <body>
 
-<noscript><style>
-html.intro body{visibility:visible}
-html.intro::before{display:none}
-html.intro .hero-title{opacity:1}
-html.intro .ht-ch{opacity:1;filter:none;transform:none}
-</style></noscript>
-
-<!-- ============================== ШАПКА ============================== -->
 <header class="site-header" id="top">
   <div class="shell header-inner">
     <a class="brand" href="../index.html" aria-label="AnkaVisual — на главную">
       <img class="mark" src="../assets/ankavisual/logo.svg" alt="" width="26" height="26">
       <span>AnkaVisual</span>
     </a>
-
     <nav class="nav-links" aria-label="Главная навигация">
       <a href="../index.html#features">Возможности</a>
       <a href="../index.html#pricing">Цены</a>
-      <a href="../store/">Магазин</a>
       <a href="../index.html#faq">FAQ</a>
-      <a class="nav-partner" href="../partnership/">Партнерство</a>
+      <a href="../partnership/">Партнёрство</a>
       <a href="../account/">Аккаунт</a>
     </nav>
-
     <div class="header-actions">
       <a class="login" href="../account/">Войти</a>
-      <a class="btn btn-light btn-sm" href="../download/">
-        Скачать
+      <a class="btn btn-light btn-sm" href="../download/">Скачать
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
@@ -57,158 +48,23 @@ html.intro .ht-ch{opacity:1;filter:none;transform:none}
 </header>
 
 <main>
-
-<!-- =============================== ГЕРОЙ ============================== -->
-<section class="hero shop-hero">
-  <div class="shell">
-    <div class="hero-badge reveal">
-      <span class="live-dot" aria-hidden="true"></span>
-      <span>Конфиги</span>
-      <span class="badge-sep" aria-hidden="true"></span>
-      <span>Ресурспаки</span>
-      <span class="badge-sep" aria-hidden="true"></span>
-      <span>1.21.11 · Fabric</span>
-    </div>
-
-    <h1 class="hero-title" id="heroTitle">Магазин<br>конфигов и ресурспаков</h1>
-
-    <p class="hero-sub reveal">
-      Готовые конфиги и ресурспаки от AnkaVisual и сообщества. Выбери нужный,
-      посмотри обложку и скопируй код — или качай ресурспак.
-    </p>
-
-    <div class="hero-cta reveal">
-      <a class="btn btn-light" href="#configs">
-        Смотреть каталог
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="btn btn-ghost" href="../account/">Мои конфиги</a>
-    </div>
-
-    <p class="hero-meta reveal">Импорт по коду &nbsp;·&nbsp; скачивание ресурспаков &nbsp;·&nbsp; без установки &nbsp;·&nbsp; под 1.21.11</p>
-  </div>
-</section>
-
-<!-- ============================== КАТАЛОГ ============================= -->
-<section class="section shop-catalog" id="configs">
-  <div class="shell">
-    <div class="section-head reveal">
-      <h2>Каталог</h2>
-      <p>Конфиги и ресурспаки проверены и подписаны. Бесплатные копируются сразу,
-        платные привязываются к аккаунту AnkaVisual.</p>
-    </div>
-
-    <div class="price-badges reveal">
-      <span class="price-badge"><b>КАТАЛОГ</b><span>конфиги и ресурспаки сообщества</span></span>
-      <span class="price-badge"><b>ИМПОРТ</b><span>по коду в клиенте</span></span>
-      <span class="price-badge"><b>СКИДКА</b><span>ресурспаки — ссылка на скачивание</span></span>
-    </div>
-
-    <div class="shop-tools reveal">
-      <label class="shop-search-wrap">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
-        <input id="shopSearch" class="shop-search" type="search" placeholder="Поиск по названию, автору или тегу" autocomplete="off" aria-label="Поиск по магазину">
-      </label>
-
-      <div class="shop-tabs" data-shop-tabs role="tablist" aria-label="Раздел каталога">
-        <button class="shop-tab is-active" type="button" data-shop-tab="all" role="tab" aria-selected="true">Все</button>
-        <button class="shop-tab" type="button" data-shop-tab="config" role="tab" aria-selected="false">Конфиги</button>
-        <button class="shop-tab" type="button" data-shop-tab="resource" role="tab" aria-selected="false">Ресурспаки</button>
-      </div>
-
-      <div class="shop-filters" id="shopFilters" role="group" aria-label="Фильтр конфигов">
-        <button class="shop-filter is-active" data-filter="all" type="button" aria-pressed="true">Все</button>
-        <button class="shop-filter" data-filter="pvp" type="button" aria-pressed="false">PvP</button>
-        <button class="shop-filter" data-filter="visual" type="button" aria-pressed="false">Visual</button>
-        <button class="shop-filter" data-filter="utility" type="button" aria-pressed="false">Utility</button>
-        <button class="shop-filter" data-filter="free" type="button" aria-pressed="false">Бесплатные</button>
+  <section class="closed-hero">
+    <div class="shell">
+      <div class="closed-card reveal">
+        <span class="closed-kicker">AnkaVisual Store</span>
+        <h1>Магазин временно закрыт</h1>
+        <p>Мы переделываем магазин конфигов и ресурспаков. Скоро всё вернём — пока доступны основной клиент и личный кабинет.</p>
+        <div class="closed-actions">
+          <a class="btn btn-light" href="../download/">Скачать лаунчер</a>
+          <a class="btn btn-ghost" href="../index.html">На главную</a>
+        </div>
       </div>
     </div>
-
-    <p id="shopStatus" class="shop-status" role="status" aria-live="polite">Загрузка конфигов…</p>
-
-    <div id="shopGrid" class="shop-grid" aria-live="polite"></div>
-  </div>
-</section>
-
-<!-- ============================ КАК ЭТО РАБОТАЕТ ====================== -->
-<section class="section shop-steps-section">
-  <div class="shell">
-    <div class="section-head reveal">
-      <h2>Как это работает</h2>
-      <p>Три шага — и конфиг уже в клиенте. Ничего скачивать вручную не нужно.</p>
-    </div>
-
-    <div class="shop-steps">
-      <article class="shop-step reveal">
-        <span class="num">01</span>
-        <h3>Выбери конфиг</h3>
-        <p>Открой каталог, найди подходящий стиль и нажми на карточку.</p>
-      </article>
-
-      <article class="shop-step reveal">
-        <span class="num">02</span>
-        <h3>Скопируй код</h3>
-        <p>Бесплатный конфиг выдаёт код сразу. Платный привязывается к аккаунту.</p>
-      </article>
-
-      <article class="shop-step reveal">
-        <span class="num">03</span>
-        <h3>Импортируй в игре</h3>
-        <p>В клиенте открой менеджер конфигов и вставь код в поле импорта.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== ФИНАЛ ============================== -->
-<section class="section closing-section">
-  <div class="shell">
-    <div class="closing reveal">
-      <span class="closing-kicker">Авторы · сообщество</span>
-      <h2>Хочешь выложить свой конфиг?</h2>
-      <p>Опубликуй конфиг через аккаунт AnkaVisual. После проверки
-        он появится в каталоге.</p>
-      <a class="btn btn-light" href="../account/">
-        Открыть аккаунт
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <span class="closing-meta">Публикация бесплатная · модерация вручную</span>
-    </div>
-  </div>
-</section>
-
+  </section>
 </main>
 
-<!-- ============================== ПОДВАЛ ============================= -->
 <footer class="footer">
   <div class="shell">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="../index.html">
-          <img class="mark" src="../assets/ankavisual/logo.svg" alt="" width="26" height="26">
-          <span>AnkaVisual</span>
-        </a>
-        <p>Визуальный клиент для Minecraft на Fabric. После первого запуска
-          работает офлайн.</p>
-      </div>
-
-      <div class="footer-col">
-        <h5>Продукт</h5>
-        <a href="../index.html#features">Возможности</a>
-        <a href="../index.html#pricing">Цены</a>
-        <a href="./">Магазин</a>
-        <a href="../partnership/">Партнёрство</a>
-        <a href="../index.html#faq">Вопросы</a>
-      </div>
-
-      <div class="footer-col">
-        <h5>Аккаунт</h5>
-        <a href="../account/">Личный кабинет</a>
-        <a href="../account/">Войти</a>
-      </div>
-    </div>
-
     <div class="footer-bottom">
       <span>© <span id="year">2026</span> AnkaVisual</span>
       <span>Minecraft и Fabric принадлежат их владельцам</span>
@@ -216,17 +72,7 @@ html.intro .ht-ch{opacity:1;filter:none;transform:none}
   </div>
 </footer>
 
-<div class="shop-lightbox" id="shopLightbox" hidden>
-  <button class="shop-lightbox-close" type="button" data-shop-lightbox-close aria-label="Закрыть">×</button>
-  <img id="shopLightboxImg" alt="" src="">
-</div>
-
 <script src="../js/site.js?v=8"></script>
-<script src="../js/config.js?v=8"></script>
-<script src="../js/shop.js?v=7"></script>
-<script src="../js/partner.js?v=5"></script>
-<script src="../js/payment.js?v=8"></script>
-<script src="../js/guard.js?v=2"></script>
 <script src="../js/winter.js" defer></script>
 </body>
 </html>

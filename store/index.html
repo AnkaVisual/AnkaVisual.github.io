@@ -6,14 +6,22 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="../js/intro.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Магазин — AnkaVisual Store</title>
-<meta name="description" content="AnkaVisual Store: визуалы, ресурспаки, конфиги и косметика для клиента. Примеряй, выбирай и покупай.">
-<meta name="robots" content="index, follow, noarchive">
+<title>Магазин закрыт — AnkaVisual</title>
+<meta name="description" content="Магазин AnkaVisual временно закрыт.">
+<meta name="robots" content="noindex, follow">
 <link rel="icon" href="../assets/ankavisual/icon.ico" sizes="any">
 <script src="../js/theme.js"></script>
 <link rel="stylesheet" href="../css/site.css?v=23">
-<link rel="stylesheet" href="../css/store.css?v=2">
-  <link rel="stylesheet" href="../css/winter.css">
+<link rel="stylesheet" href="../css/winter.css">
+<style>
+.closed-hero{min-height:calc(100vh - 78px);display:grid;place-items:center;padding:120px 0 80px;text-align:center}
+.closed-card{max-width:620px;padding:44px 36px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));box-shadow:0 24px 70px rgba(0,0,0,.32)}
+.closed-kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font:600 10px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)}
+.closed-card h1{margin-top:20px;font-family:'Prata',serif;font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.03em}
+.closed-card p{margin-top:16px;font-size:14px;line-height:1.75;color:var(--muted)}
+.closed-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+@media(max-width:600px){.closed-card{padding:30px 22px}}
+</style>
 </head>
 <body>
 
@@ -26,9 +34,8 @@
     <nav class="nav-links" aria-label="Главная навигация">
       <a href="../index.html#features">Возможности</a>
       <a href="../index.html#pricing">Цены</a>
-      <a href="./" aria-current="page">Магазин</a>
-      <a href="../partnership/">Партнёрство</a>
       <a href="../index.html#faq">FAQ</a>
+      <a href="../partnership/">Партнёрство</a>
       <a href="../account/">Аккаунт</a>
     </nav>
     <div class="header-actions">
@@ -41,158 +48,31 @@
 </header>
 
 <main>
-  <!-- витрина -->
-  <section class="section store-hero">
+  <section class="closed-hero">
     <div class="shell">
-      <div class="store-hero-grid">
-        <div class="store-hero-copy reveal">
-          <span class="eyebrow"><span class="live-dot"></span> ANKAVISUAL STORE · ВИТРИНА</span>
-          <h1>Визуал, который<br>видно в игре</h1>
-          <p>Ресурспаки, конфиги и косметика для AnkaVisual. Смотри, выбирай и забирай — всё сразу в клиенте.</p>
-          <div class="store-hero-actions">
-            <a class="btn btn-light" href="#catalog">Открыть каталог
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="btn btn-ghost" href="../shop/">Конфиги и ресурспаки</a>
-          </div>
+      <div class="closed-card reveal">
+        <span class="closed-kicker">AnkaVisual Store</span>
+        <h1>Магазин временно закрыт</h1>
+        <p>Мы переделываем магазин конфигов и ресурспаков. Скоро всё вернём — пока доступны основной клиент и личный кабинет.</p>
+        <div class="closed-actions">
+          <a class="btn btn-light" href="../download/">Скачать лаунчер</a>
+          <a class="btn btn-ghost" href="../index.html">На главную</a>
         </div>
-        <article class="store-featured reveal">
-          <div class="sf-media"><span class="sf-badge">ПРЕДМЕТ НЕДЕЛИ</span><span class="sf-rarity">Легендарная</span></div>
-          <div class="sf-body">
-            <h3>Дымные перья</h3>
-            <p>Плащ с дымным шлейфом. Видят все игроки, носится поверх любого скина.</p>
-            <div class="sf-foot"><b>249 ₽</b><button class="store-buy" type="button" data-buy="Дымные перья" data-price="249">Купить</button></div>
-          </div>
-        </article>
-      </div>
-
-      <div class="store-banners reveal">
-        <article class="store-banner">
-          <span class="eyebrow">КОЛЛЕКЦИЯ</span>
-          <h3>Тёмный стиль</h3>
-          <p>Плащи, ауры и визуалы из одной коллекции — собери образ целиком.</p>
-          <a href="#collection" class="store-link">Смотреть коллекцию →</a>
-        </article>
-        <article class="store-banner store-banner--acc">
-          <span class="eyebrow">PREMIUM</span>
-          <h3>Всё лучшее в Plus</h3>
-          <p>Все визуалы, ранний доступ и приоритетная поддержка.</p>
-          <span class="store-link is-disabled" aria-disabled="true">Недоступно</span>
-        </article>
       </div>
     </div>
   </section>
-
-  <section class="store-quick-wrap" id="quick">
-    <div class="shell">
-      <div class="store-quick reveal">
-        <article class="quick-card">
-          <span class="eyebrow">КОНФИГИ</span>
-          <h3>Готовые конфиги</h3>
-          <p>Коды импорта от AnkaVisual и сообщества. Скопируй код и импортируй его в клиенте.</p>
-          <a class="btn btn-light" href="../shop/#configs">Открыть конфиги
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </article>
-        <article class="quick-card quick-card--accent">
-          <span class="eyebrow">РЕСУРСПАКИ</span>
-          <h3>Ресурспаки</h3>
-          <p>Визуалы и текстуры под 1.21.11. Скачивай или покупай — всё в одном каталоге.</p>
-          <a class="btn btn-light" href="../shop/#configs">Открыть ресурспаки
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section store-section" id="catalog">
-    <div class="shell">
-      <div class="section-head reveal">
-        <h2>Каталог</h2>
-        <p>Выбери категорию или найди нужный визуал по названию.</p>
-      </div>
-      <div class="store-tools reveal">
-        <input id="storeSearch" class="store-search" type="search" placeholder="Поиск по магазину" aria-label="Поиск по магазину">
-        <a class="store-link" href="../shop/">Конфиги и ресурспаки →</a>
-      </div>
-      <div class="store-cats reveal" id="storeCats"></div>
-      <div class="store-grid" id="storeGrid" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <section class="section store-section store-section--alt" id="collection">
-    <div class="shell">
-      <div class="section-head reveal">
-        <h2>Демоническая коллекция</h2>
-        <p>Косы, крылья, ауры и взгляды из преисподней.</p>
-      </div>
-      <div class="store-grid" id="collectionGrid"></div>
-    </div>
-  </section>
-
-  <section class="section store-section" id="partners">
-    <div class="shell">
-      <div class="section-head reveal">
-        <h2>Магазины партнёров</h2>
-        <p>Эксклюзивные визуалы от авторов и сообщества.</p>
-      </div>
-      <div class="store-partners" id="storePartners"></div>
-    </div>
-  </section>
-
-  <section class="section store-section store-section--alt" id="premium">
-    <div class="shell">
-      <div class="premium-card reveal">
-        <div class="premium-copy">
-          <span class="eyebrow">ANKAVISUAL PLUS</span>
-          <h2>Всё лучшее в Plus</h2>
-          <p>Подписка открывает расширенные визуалы, ранний доступ и все будущие обновления.</p>
-          <span class="btn btn-light is-disabled" aria-disabled="true">Недоступно</span>
-          <p class="premium-unavailable-note">Премиум временно недоступен.</p>
-        </div>
-        <ul class="premium-list">
-          <li>Все визуалы и функции клиента</li>
-          <li>Ранний доступ к обновлениям</li>
-          <li>Эффекты и кастомизация ника</li>
-          <li>Полный доступ к ивентам</li>
-          <li>Приоритетная поддержка</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <footer class="footer">
   <div class="shell">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="../index.html"><img class="mark" src="../assets/ankavisual/logo.svg" alt="" width="26" height="26"><span>AnkaVisual</span></a>
-        <p>Визуальный клиент для Minecraft на Fabric. После первого запуска работает офлайн.</p>
-      </div>
-      <div class="footer-col"><h5>Продукт</h5><a href="../index.html#features">Возможности</a><a href="../index.html#pricing">Цены</a><a href="../shop/">Конфиги и ресурспаки</a><a href="./">Магазин</a></div>
-      <div class="footer-col"><h5>Ещё</h5><a href="#catalog">Каталог</a><a href="#premium">Plus</a><a href="../partnership/">Партнёрство</a><a href="../account/">Личный кабинет</a></div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> AnkaVisual</span>
+      <span>Minecraft и Fabric принадлежат их владельцам</span>
     </div>
-    <div class="footer-bottom"><span>© <span id="year">2026</span> AnkaVisual</span><span>Minecraft и Fabric принадлежат их владельцам</span></div>
   </div>
 </footer>
 
-<div class="store-checkout" id="storeCheckout" hidden>
-  <div class="sc-backdrop" data-sc-close></div>
-  <section class="sc-card" role="dialog" aria-modal="true" aria-labelledby="scTitle">
-    <button class="sc-close" type="button" data-sc-close aria-label="Закрыть">×</button>
-    <span class="eyebrow">ДЕМО-ОФОРМЛЕНИЕ</span>
-    <h2 id="scTitle">Покупка</h2>
-    <p id="scItem" class="sc-item"></p>
-    <p class="sc-hint">Сейчас деньги не списываются — покупка появится в твоём кабинете в демо-режиме.</p>
-    <button class="store-buy" type="button" id="scConfirm">Подтвердить</button>
-  </section>
-</div>
-
 <script src="../js/site.js?v=8"></script>
-<script src="../js/store.js?v=2"></script>
-<script src="../js/guard.js?v=2"></script>
 <script src="../js/winter.js" defer></script>
 </body>
 </html>
