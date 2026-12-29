@@ -4,11 +4,14 @@
   "workers_dev": true,
   "preview_urls": true,
   "compatibility_date": "2026-11-23",
+  "main": "_worker.js",
   "observability": {
     "enabled": true
   },
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true
   },
   "routes": [
     { "pattern": "ankavisual.pro", "custom_domain": true },
