@@ -272,3 +272,8 @@ body{
 @media (prefers-reduced-motion: reduce){
   .hero::before,.hero-frame::after,.av-mini-garland i{animation:none}
 }
+
+
+/* FAQ: соседняя карточка никогда не растягивается при открытии ответа */
+.faq-grid{grid-auto-rows:min-content;align-items:start}
+.faq-item{align-self:start;height:max-content}
