@@ -1,0 +1,79 @@
+/* ==========================================================================
+   AnkaVisual — визуальная полировка (дополняет, не перекрывает winter.css)
+   ========================================================================== */
+
+/* ---------- Мягкие focus-кольца ---------- */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid rgba(255, 228, 168, .75);
+  outline-offset: 2px;
+}
+
+/* ---------- Кнопки: плавный отклик ---------- */
+.btn {
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* ---------- Тарифы: мягкий подъём при наведении ---------- */
+.plan {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.plan:hover:not(.is-unavailable) {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .3);
+}
+.plan.is-unavailable:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- Заголовки: тонкий тёплый подчёрк только у hero-title ---------- */
+.hero-title {
+  position: relative;
+}
+
+/* ---------- Карточки возможностей: лёгкий ледяной блик в углу ---------- */
+.feature-art::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 30%; height: 30%;
+  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .14), transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+  animation: ice-glint 8s ease-in-out infinite;
+}
+@keyframes ice-glint {
+  0%, 100% { opacity: 0; }
+  50% { opacity: .55; }
+}
+
+/* ---------- FAQ: мягкая подложка чередующихся ответов ---------- */
+.faq-item:nth-child(odd) .faq-a p {
+  border-radius: 8px;
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, .025);
+}
+
+/* ---------- Закрывающий кicker: тёплый градиент ---------- */
+.closing-kicker {
+  background: linear-gradient(135deg, #ffd166 0%, #ffe4a8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---------- Уважение к настройке уменьшения анимации ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
